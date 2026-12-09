@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero gives R_0(x) = exp(x) − 1. It is the numerator at ratio index one.",
+      "clause": "taylor-remainder",
+      "conclusion": "Subtracting the entire degree n Taylor sum from Real.exp x defines precisely the exponential remainder in Eq. (1).",
+      "definitions": "Finset.range (n + 1) takes exactly the polynomial degrees from zero through n, with the factorial coerced to a real denominator.",
+      "dependencies": "Real.exp, natural exponentiation and factorial, and the finite sum over Finset.range are the data in this definition.",
+      "hypotheses": "Equation (1) states the remainder identity at x ≥ 0. Every occurrence in this proposition has x > 0.",
+      "nonvacuity": "At positive x the infinite tail in Eq. (1) has strictly positive terms. Its first term has degree n + 1.",
+      "quantifiers": "The definition takes each nonnegative natural index n and each real argument x. The target uses it only at positive x.",
+      "scope_and_credit": "Sitnik defines the remainder in Eq. (1), p. 8. The finite-sum formula is part of the frozen definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the numerator is R_0(x). Every shifted index stays at least one, so the ratio at index zero is outside the target.",
+      "clause": "adjacent-ratio",
+      "conclusion": "The Lean quotient preserves the order of numerator and denominator specified in the definition of g_n(x) on p. 28.",
+      "definitions": "The numerator is the remainder of degree m − 1 and the denominator is the remainder of degree m at the same argument.",
+      "dependencies": "The quotient depends on sitnikExpRemainder and real division. It uses no auxiliary restriction on remainder values.",
+      "hypotheses": "The ratio is evaluated at x > 0 and m ≥ 1. These hypotheses ensure a positive denominator and valid natural subtraction.",
+      "nonvacuity": "The tail formula in Eq. (1) makes R_m(x) strictly positive at positive x, so all the ratios have ordinary real division.",
+      "quantifiers": "Each ratio used has a natural index m ≥ n ≥ 1 and the single real argument x fixed when taking differences.",
+      "scope_and_credit": "The adjacent ratio is defined by Sitnik at the start of Problem 11 on p. 28. The frozen statement keeps that ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 all k+1 shifted indices are valid. At k = 1, dividing Eq. (42) by R_n(x) R_(n+1)(x) gives the stated direction.",
+      "clause": "forward-difference",
+      "conclusion": "The iterate (fwdDiff 1)^[k] realizes the displayed binomial sum. At order one it takes g_(n+1)(x) − g_n(x).",
+      "definitions": "The binomial sum for the k-fold difference has signs (−1)^(k−j), binomial weights and terms at exactly n+j for 0 ≤ j ≤ k.",
+      "dependencies": "Mathlib supplies the unit forward-difference operator. Its fwdDiff_iter_eq_sum_shift expresses the iterate as the binomial sum.",
+      "hypotheses": "The step is positive one in the index. The hypotheses keep n+j positive and the real argument x fixed and positive.",
+      "nonvacuity": "There are k+1 well-defined ratio terms with positive denominators for every allowed tuple.",
+      "quantifiers": "Fix each allowed k, n and x, and apply the iterate to the sequence with natural index m and argument fixed at x.",
+      "scope_and_credit": "Page 9 gives the difference notation. Problem 11 cites Eq. (42), p. 25, at order one and the derivative inequality of Problem 1 at order two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints k = 1 and n = 1 are included. The zero order already gives the positive ratio and x = 0 would make its denominator zero.",
+      "clause": "positive-domains",
+      "conclusion": "The inequalities are asserted at each tuple that satisfies the three guards. No upper bound or relation among the variables occurs.",
+      "definitions": "Here k is the difference order, n is the starting index of the ratio sequence, and x is the common exponential argument.",
+      "dependencies": "Only natural and real order and the already defined sequence are needed for the quantifier guards.",
+      "hypotheses": "The guards 1 ≤ k, 1 ≤ n and 0 < x encode exactly positive order, positive index and positive real argument.",
+      "nonvacuity": "Positive integers and positive real arguments exist, including k = 1, n = 1 and x = 1. Equation (1) ensures positive denominators.",
+      "quantifiers": "The two independent natural indices k and n range over all positive integers, and the last universal quantifier takes every positive real x.",
+      "scope_and_credit": "Sitnik writes x > 0 and asks about every difference order. The lowest ratio index is one because R_0 is defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed by the chosen verbal reading. The source displays > 0 and cites its strict first-order theorem as a special case.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The source word неотрицательны means nonnegative. The frozen formula and the Lean 0 ≤ comparison implement that reading of the conjecture.",
+      "definitions": "The real expression whose sign is tested is the k-fold forward difference of the defined adjacent remainder ratio sequence.",
+      "dependencies": "The positive target depends on the two local definitions and Mathlib forward differences. The fixed TrureTuring result supplies the separate refutation.",
+      "hypotheses": "The sign claim has precisely the positive k, n and x guards stated above the Lean conclusion.",
+      "nonvacuity": "The source tail shows that the ratio is well defined throughout the domain. The fixed witness at k = 3, n = 1, x = 1 also satisfies every guard.",
+      "quantifiers": "The conjectural sign is required for each positive order and index and each positive argument, all quantified universally.",
+      "scope_and_credit": "Sitnik posed the universal conjecture on p. 28. The later TrureTuring theorem refutes it by one negative instance. The first question on that page asks which orders work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4d3ce04bc2440fbe5f5e644dc14aee3f40927c770679e9a8392ed4df9ca2169",
+  "repository": "lean4human/L4H-20261209-171841-F01C-sitnik-1993-exponential-remainder-differences",
+  "reviewer_operation": "site-review-xMV_5eXhdz3EmjX-cfgWwTpVsojfIt7i7eU1JPb3gBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean source account for the full domain of the adjacent ratio in the registered conjecture, the Taylor remainder formula and its endpoint, the positive unit-step difference, all three universal variables and the verbal nonnegative sign. The reduction to Eq. (42) checks the direction at order one. The source displays a strict sign alongside the verbal sign, and its preceding question about classifying valid orders has its own coordinate in Appendix Problem 11. The imported strict negative instance refutes the registered universal assertion.",
+  "source_digest": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e",
+  "target_id": "proposition"
+}
