@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-171841-F01C-sitnik-1993-exponential-remainder-differences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the exponential Taylor remainder and the ratio of consecutive remainders by\n$$\nR_n(x)=e^x-\\sum_{j=0}^{n}\\frac{x^j}{j!},\n\\qquad g_n(x)=\\frac{R_{n-1}(x)}{R_n(x)}.\n$$\nAt fixed $x$, the $k$th forward difference with unit step in the index $n$ is\n$$\n\\Delta^k g_n(x)=\\sum_{j=0}^{k}(-1)^{k-j}\\binom{k}{j}g_{n+j}(x).\n$$\nIs it true that\n$$\n\\Delta^k g_n(x)\\ge 0\n$$\nfor every pair of positive integers $k,n$ and every real $x>0$?\n\nProblem 11 says “nonnegative” in words and displays a strict inequality. This formulation uses the nonnegative inequality.",
+          "title": "Sitnik’s Problem 11 conjecture on forward differences of exponential remainder ratios",
+          "value": "The strict log-concavity of the remainders in their index gives positivity at order one. The conjecture asks whether nonnegativity persists at every positive order."
+        },
+        "zh": {
+          "statement": "定义指数函数的泰勒余项及其相邻余项比值\n$$\nR_n(x)=e^x-\\sum_{j=0}^{n}\\frac{x^j}{j!},\n\\qquad g_n(x)=\\frac{R_{n-1}(x)}{R_n(x)}.\n$$\n固定 $x$，对指标 $n$ 取步长为一的 $k$ 阶前向差分\n$$\n\\Delta^k g_n(x)=\\sum_{j=0}^{k}(-1)^{k-j}\\binom{k}{j}g_{n+j}(x).\n$$\n是否对每对正整数 $k,n$ 和每个实数 $x>0$ 都有\n$$\n\\Delta^k g_n(x)\\ge 0\n$$\n？\n\n第 11 题的文字写“非负”，展示式使用严格不等号。本题采用文字中的非负不等式。",
+          "title": "Sitnik 第 11 题关于指数函数泰勒余项比值的前向差分猜想",
+          "value": "余项关于指标的严格对数凹性给出一阶差分为正。该猜想询问各正整数阶的前向差分是否都非负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. M. Sitnik"
+        ],
+        "locator": "Appendix (Дополнение), Problem 11, p. 28. The remainder is defined in Eq. (1), p. 8.",
+        "path": "README.md",
+        "prior_credit": "S. M. Sitnik posed the all-orders conjecture in Problem 11 and established the first-order case in Theorem 8, Eq. (42), p. 25.",
+        "revision": "75dc89894b966e91a123b7eb15e57423b14584cc",
+        "sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e"
+      },
+      "state": "preparing",
+      "target_digest": "dc00e2275ec9c981b29f7e94d60ed32e110e0a0262c28a7a09dcd17953c1beb3"
+    }
+  }
 }
