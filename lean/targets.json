@@ -24,6 +24,30 @@
           "value": "余项关于指标的严格对数凹性给出一阶差分为正。该猜想询问各正整数阶的前向差分是否都非负。"
         }
       },
+      "review": {
+        "boundary_cases": "Index one uses R_0(x), defined by Eq. (1). Positive shifts preserve valid indices. At x = 0 the ratio would have a zero denominator. The zero iterate is the positive ratio itself.",
+        "correspondence": {
+          "conclusion": "For every tuple in that domain, the iterated unit forward difference of the ratio is at least zero, following the verbal formulation on p. 28.",
+          "correspondence": "Finset.range (n + 1) includes all degrees through n. The ratio uses numerator index n − 1, and Mathlib fwdDiff 1 has the direction checked by the source first-order reduction to Eq. (42).",
+          "definitions": "Equation (1) on p. 8 gives the finite Taylor subtraction and the equivalent infinite tail. Problem 11 divides successive remainders, and forward differences are taken in their natural index.",
+          "hypotheses": "The difference order and starting index are positive integers. The source explicitly fixes a positive real argument. Equation (1) ensures the denominators are positive.",
+          "reviewer": "site-review-xMV_5eXhdz3EmjX-cfgWwTpVsojfIt7i7eU1JPb3gBw",
+          "scope": "The registered target is the universal conjecture. The preceding request to determine which orders work is independently located in the first question of Problem 11 on p. 28.",
+          "source_statement": "Sitnik, arXiv:1608.08784v2, Appendix Problem 11, p. 28, conjectures every difference order. The source words say nonnegative, while the adjacent display uses a strict sign."
+        },
+        "dependencies": "The target imports Mathlib ForwardDiff and ExponentialBounds. The finite Taylor polynomial, adjacent ratio and unit-step iterate specify the proposition. TrureTuring is cited separately for the disproof.",
+        "domains": "The remainder has a nonnegative natural degree. The starting ratio index and order are positive naturals and the argument is a positive real.",
+        "evidence": {
+          "audit_sha256": "1e98d9b252f0a6f194fe05f28c09819164e98a3078209804bef47db5504d7cad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4d3ce04bc2440fbe5f5e644dc14aee3f40927c770679e9a8392ed4df9ca2169"
+        },
+        "nonvacuity": "Every positive argument makes the tail in Eq. (1) strictly positive. The guards admit k = 3, n = 1, x = 1, the tuple used in the fixed counterexample.",
+        "preparer": "site-publication-75dc89894b966e91a123b7eb15e57423b14584cc",
+        "reviewer": "site-review-xMV_5eXhdz3EmjX-cfgWwTpVsojfIt7i7eU1JPb3gBw",
+        "source_sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e",
+        "target_digest": "dc00e2275ec9c981b29f7e94d60ed32e110e0a0262c28a7a09dcd17953c1beb3"
+      },
       "source": {
         "authors": [
           "S. M. Sitnik"
@@ -34,7 +58,7 @@
         "revision": "75dc89894b966e91a123b7eb15e57423b14584cc",
         "sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dc00e2275ec9c981b29f7e94d60ed32e110e0a0262c28a7a09dcd17953c1beb3"
     }
   }
