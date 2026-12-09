@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "R_n(x)=e^x-\\sum_{j=0}^{n}\\frac{x^j}{j!},",
+      "id": "taylor-remainder",
+      "lean_fragment": "  Real.exp x - ∑ k ∈ Finset.range (n + 1), x ^ k / (k.factorial : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad g_n(x)=\\frac{R_{n-1}(x)}{R_n(x)}.",
+      "id": "adjacent-ratio",
+      "lean_fragment": "  sitnikExpRemainder (n - 1) x / sitnikExpRemainder n x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At fixed $x$, the $k$th forward difference with unit step in the index $n$ is\n$$\n\\Delta^k g_n(x)=\\sum_{j=0}^{k}(-1)^{k-j}\\binom{k}{j}g_{n+j}(x).\n$$",
+      "id": "forward-difference",
+      "lean_fragment": "    0 ≤ (fwdDiff 1)^[k] (fun m => sitnikExpRemainderRatio m x) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of positive integers $k,n$ and every real $x>0$?",
+      "id": "positive-domains",
+      "lean_fragment": "  ∀ k n : ℕ, 1 ≤ k → 1 ≤ n → ∀ x : ℝ, 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Delta^k g_n(x)\\ge 0\n$$\nfor every pair of positive integers $k,n$ and every real $x>0$?\n\nProblem 11 says “nonnegative” in words and displays a strict inequality. This formulation uses the nonnegative inequality.",
+      "id": "universal-nonnegativity",
+      "lean_fragment": "    0 ≤ (fwdDiff 1)^[k] (fun m => sitnikExpRemainderRatio m x) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-75dc89894b966e91a123b7eb15e57423b14584cc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the all-orders conjecture in Problem 11 using its verbal nonnegative inequality, with the unit-step difference acting on the adjacent ratios at fixed positive argument.",
+      "credit": "S. M. Sitnik posed Problem 11 and proved the order-one case in Theorem 8, Eq. (42). TrureTuring formalized a strictly negative third difference at index one and argument one.",
+      "motivation": "The first forward difference is positive by strict log-concavity in the remainder index. Problem 11 asks whether the sign persists at every positive order.",
+      "statement": "Define the exponential Taylor remainder and the ratio of consecutive remainders by\n$$\nR_n(x)=e^x-\\sum_{j=0}^{n}\\frac{x^j}{j!},\n\\qquad g_n(x)=\\frac{R_{n-1}(x)}{R_n(x)}.\n$$\nAt fixed $x$, the $k$th forward difference with unit step in the index $n$ is\n$$\n\\Delta^k g_n(x)=\\sum_{j=0}^{k}(-1)^{k-j}\\binom{k}{j}g_{n+j}(x).\n$$\nIs it true that\n$$\n\\Delta^k g_n(x)\\ge 0\n$$\nfor every pair of positive integers $k,n$ and every real $x>0$?\n\nProblem 11 says “nonnegative” in words and displays a strict inequality. This formulation uses the nonnegative inequality.",
+      "title": "Sitnik’s Problem 11 conjecture on forward differences of exponential remainder ratios"
+    },
+    "zh": {
+      "contribution": "冻结命题固定正实数自变量，对相邻余项比值沿正整数指标取单位步长的前向差分，并以原文文字所述的非负性陈述全阶猜想。",
+      "credit": "S. M. Sitnik 提出第 11 题，并在定理 8 的式 (42) 证明一阶情形。TrureTuring 形式化了指标和自变量均为一时三阶差分严格为负的反例。",
+      "motivation": "余项序列关于指标的严格对数凹性给出一阶前向差分为正。第 11 题询问这一符号能否推广到每个正整数阶。",
+      "statement": "定义指数函数的泰勒余项及其相邻余项比值\n$$\nR_n(x)=e^x-\\sum_{j=0}^{n}\\frac{x^j}{j!},\n\\qquad g_n(x)=\\frac{R_{n-1}(x)}{R_n(x)}.\n$$\n固定 $x$，对指标 $n$ 取步长为一的 $k$ 阶前向差分\n$$\n\\Delta^k g_n(x)=\\sum_{j=0}^{k}(-1)^{k-j}\\binom{k}{j}g_{n+j}(x).\n$$\n是否对每对正整数 $k,n$ 和每个实数 $x>0$ 都有\n$$\n\\Delta^k g_n(x)\\ge 0\n$$\n？\n\n第 11 题的文字写“非负”，展示式使用严格不等号。本题采用文字中的非负不等式。",
+      "title": "Sitnik 第 11 题关于指数函数泰勒余项比值的前向差分猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-171841-F01C-sitnik-1993-exponential-remainder-differences",
+  "review_scope": {
+    "boundary_cases": "Index one uses R_0(x), defined by Eq. (1). Positive shifts preserve valid indices. At x = 0 the ratio would have a zero denominator. The zero iterate is the positive ratio itself.",
+    "correspondence": {
+      "conclusion": "For every tuple in that domain, the iterated unit forward difference of the ratio is at least zero, following the verbal formulation on p. 28.",
+      "correspondence": "Finset.range (n + 1) includes all degrees through n. The ratio uses numerator index n − 1, and Mathlib fwdDiff 1 has the direction checked by the source first-order reduction to Eq. (42).",
+      "definitions": "Equation (1) on p. 8 gives the finite Taylor subtraction and the equivalent infinite tail. Problem 11 divides successive remainders, and forward differences are taken in their natural index.",
+      "hypotheses": "The difference order and starting index are positive integers. The source explicitly fixes a positive real argument. Equation (1) ensures the denominators are positive.",
+      "reviewer": "site-review-xMV_5eXhdz3EmjX-cfgWwTpVsojfIt7i7eU1JPb3gBw",
+      "scope": "The registered target is the universal conjecture. The preceding request to determine which orders work is independently located in the first question of Problem 11 on p. 28.",
+      "source_statement": "Sitnik, arXiv:1608.08784v2, Appendix Problem 11, p. 28, conjectures every difference order. The source words say nonnegative, while the adjacent display uses a strict sign."
+    },
+    "dependencies": "The target imports Mathlib ForwardDiff and ExponentialBounds. The finite Taylor polynomial, adjacent ratio and unit-step iterate specify the proposition. TrureTuring is cited separately for the disproof.",
+    "domains": "The remainder has a nonnegative natural degree. The starting ratio index and order are positive naturals and the argument is a positive real.",
+    "nonvacuity": "Every positive argument makes the tail in Eq. (1) strictly positive. The guards admit k = 3, n = 1, x = 1, the tuple used in the fixed counterexample.",
+    "preparer": "site-publication-75dc89894b966e91a123b7eb15e57423b14584cc",
+    "reviewer": "site-review-xMV_5eXhdz3EmjX-cfgWwTpVsojfIt7i7eU1JPb3gBw",
+    "source_sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e",
+    "target_digest": "dc00e2275ec9c981b29f7e94d60ed32e110e0a0262c28a7a09dcd17953c1beb3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. M. Sitnik"
+    ],
+    "locator": "Appendix (Дополнение), Problem 11, p. 28. The remainder is defined in Eq. (1), p. 8.",
+    "path": "README.md",
+    "prior_credit": "S. M. Sitnik posed the all-orders conjecture in Problem 11 and established the first-order case in Theorem 8, Eq. (42), p. 25.",
+    "revision": "75dc89894b966e91a123b7eb15e57423b14584cc",
+    "sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e"
+  },
+  "source_digest": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e",
+  "sources": {
+    "README.md": {
+      "sha256": "cbba5ee78c2701c6e17109706d34496f451ddc89d9882be79cc0ab937588b09e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.ForwardDiff\nimport Mathlib.Analysis.Complex.ExponentialBounds\n\nopen scoped BigOperators\n\n/-- The remainder after the degree n Taylor polynomial of the exponential. -/\nnoncomputable def sitnikExpRemainder (n : ℕ) (x : ℝ) : ℝ :=\n  Real.exp x - ∑ k ∈ Finset.range (n + 1), x ^ k / (k.factorial : ℝ)\n\n/-- The consecutive remainder ratio at positive indices. -/\nnoncomputable def sitnikExpRemainderRatio (n : ℕ) (x : ℝ) : ℝ :=\n  sitnikExpRemainder (n - 1) x / sitnikExpRemainder n x\n\n/-- Sitnik's conjecture in Problem 11, using the nonnegative reading. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k n : ℕ, 1 ≤ k → 1 ≤ n → ∀ x : ℝ, 0 < x →\n    0 ≤ (fwdDiff 1)^[k] (fun m => sitnikExpRemainderRatio m x) n\n",
+    "state": "preparing",
+    "target_digest": "dc00e2275ec9c981b29f7e94d60ed32e110e0a0262c28a7a09dcd17953c1beb3"
+  },
+  "target_id": "proposition"
+}
